@@ -1,0 +1,492 @@
+\documentclass[11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[letterpaper,margin=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,url}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\sg}{\mathrm{SU}}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#1. #2}{sec#1}\noindent{\large\bfseries #1\quad #2}\par\medskip}
+\pagestyle{myheadings}
+\markright{\small PC-12102\quad / \quad Axial-gauge QCD\hfill Current bounds\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\usepackage{booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Hyungyu Kim},pdftitle={PC-12102: Sharp current bounds and finite-dimensional approximation in axial-gauge lattice QCD},linkcolor=blue}
+\begin{document}
+\pdfbookmark[0]{Main results and scope}{main}
+
+{\LARGE\bfseries Sharp current bounds and finite-dimensional\\[4pt] approximation in axial-gauge lattice QCD\par}
+\medskip
+{\small PC-12102 \quad Partial result \quad 23 December 2026 \quad Hyungyu Kim, Department of Physics, KAIST}
+
+In axial gauge the longitudinal inverse Laplacian couples currents at distinct sites. Yao [1, after (4.12)] proposed optimizing the local sum of current squares. Huang [2] corrected the boundary term and improved the separate estimates. Combining those estimates with the Green row sums gives $\|D\|/C_0\le128/3$. The one-copy maximizer has zero mean current, so maximizing each site cannot explain the leading contribution from distinct sites.
+
+\textbf{Theorem 1.} Take $V=L^3$, $L,n_f\ge1$ integers, real $g\ne0$, lattice spacing one, both Dirichlet end links and $L^2$ lines. At each site $z$ of a longitudinal line and flavor $f$, take the full Fock space of twelve modes. Set $J_{zf,a}=d\Gamma(\alpha_i\otimes T^A)$, $a=(i,A)$, $i=1,2$, $A=1,\ldots,8$, with two anticommuting Hermitian Dirac involutions on four spins and traceless Hermitian color generators normalized by $\tr T^AT^B=\delta^{AB}/2$. Here $d\Gamma(h)=c^\dagger h c$. Keep ordinary products including contractions. Write
+\[
+ G_{zw}=\frac{\min(z,w)(L+1-\max(z,w))}{L+1},\quad
+ D=\frac{g^2}2\sum_{\rm lines}\sum_{z,w,f,h,a}G_{zw}J_{zf,a}J_{wh,a}.
+\]
+The square completion contributes $-D$. Put $C_0=g^2n_f^2 V(L+1)(L+2)/24$, $s=n_f(L+1)$, $\mu=(40+8\sqrt{10})/3$ and $C_{\rm GF}=\mu C_0$. Then
+\[
+\boxed{\quad 6+\frac{16}{s}\ \le\ \mathcal E=\frac{\|D\|}{C_0}
+=\frac{\mu\|D\|}{C_{\rm GF}}\ \le\ \min\left\{6+\frac{36}{s},\,\mu\right\}.\quad}
+\]
+In particular, the leading coefficient is exactly 6 as $s\to\infty$. The bounds differ by at most $20/s$. The power of $L$ at fixed $n_f,g$ is unchanged.
+
+\textbf{Proof.} \hyperlink{sec3.1}{Sections 3--4} express the kernel as a sum over intervals. A joint $\sg(6)$ Casimir bound and an aligned Slater state agree to leading order on every interval. \hyperlink{sec1.1}{Sections 1--2} give the local cap $\mu$. \hyperlink{sec10.1}{Section 10} proves both bounds for independent matter singlets on each line and gives a counterexample for separate site singlets. Neither restriction implements the full local Gauss law. \hyperlink{secA.1}{Appendix A} gives an analytic uniform deficit. Appendices B--C sharpen it by an optional integer certificate.
+
+\textbf{Resource interpretation.} \hyperlink{sec6.1}{Theorem 2} gives a time-uniform approximation using $2\log_2 L+O(1)$ gauge bits per coordinate on average for fixed $g,n_f$, fixed accuracy and $E+F=O(L^5)$. \hyperlink{sec9.1}{Section 9} gives the exact lower edge $-6C_0$ for the quadratic field term plus its linear coupling alone. Preparation, circuit synthesis, measurement and extrapolation of a renormalized observable to infinite volume and zero lattice spacing remain open.
+
+\textbf{Reproduction.} From the repository root run \texttt{python -I verify.py} with the pinned packages. The leading coefficient has an analytic proof independent of the code.
+\newpage
+\sect{1}{A bound from the spectator spin}
+
+Let $S=\sum_a J_a^2$ on a single copy. Diagonalize one $\alpha_i$. The other exchanges its two eigenspaces unitarily, so both have dimension two. Match their bases by this unitary and rotate the Pauli axes. The pair becomes $X,Y$ on a layer label $h=0,1$, each tensored with the identity on a spectator $r=1,2$. Denote color by $a=1,2,3$. These two auxiliary spin actions need not be physical spatial rotations.
+
+Define $U_{ab}=\sum_r c^\dagger_{0ra}c_{1rb}$, $H_+=\sum_aU_{aa}$, $H_-=H_+^\dagger$ and $H_z=(n_0-n_1)/2$, where $n_h$ counts particles in layer $h$. These $H$ operators generate layer $\sg(2)$ by the canonical anticommutators. For $X^A=\sum_{ab}T^A_{ab}U_{ab}$ the two currents are $X^A+X^{A\dagger}$ and $-i(X^A-X^{A\dagger})$. Their squared sum is twice the anticommutator. Using
+\[
+ 2\sum_A T^A_{ab}T^A_{cd}=\delta_{ad}\delta_{bc}-\tfrac13\delta_{ab}\delta_{cd}
+\]
+gives the exact decomposition
+\begin{equation}
+ S=B-Q/3,\quad B=\sum_{ab}\{U_{ab},U_{ab}^\dagger\},\quad
+ Q=\{H_+,H_-\}=2(\mathbf H^2-H_z^2)\ge0 .
+\end{equation}
+The identity $(c^\dagger h c)^2=d\Gamma(h^2)-\sum_{ijkl}h_{ij}h_{kl}c_i^\dagger c_k^\dagger c_j c_l$ retains the one-body term. The two transfer squares cancel between $X$ and $Y$. In particular $[S,H_z]=0$ even though a single current changes $H_z$.
+
+The subtraction removes the scalar color channel. Let $R_{h,rt}=\sum_a c^\dagger_{hra}c_{hta}$ and $\mathbf s_h=\tfrac12\sum_{rt}\boldsymbol\sigma_{rt}R_{h,rt}$. Moving the layer-1 annihilator past its creator gives $\sum_{ab}U_{ab}U_{ab}^\dagger=3n_0-\sum_{rt}R_{0,rt}R_{1,tr}$. The reversed product gives $3n_1$ minus the same exchange term. Pauli completeness yields $\tr(R_0R_1)=n_0n_1/2+2\mathbf s_0\cdot\mathbf s_1$. Thus with $N=n_0+n_1$ and total spectator spin $s$,
+\begin{equation}
+ b=3N-n_0n_1+2\big[s_0(s_0+1)+s_1(s_1+1)-s(s+1)\big]
+\end{equation}
+is the eigenvalue of $B$. Each spectator spin projection has three color slots, so $s_h\le u_h=\min(n_h,6-n_h)/2$, attained by filling the favored projection first. Minimal $s=|s_0-s_1|$ maximizes $b$. The spin contribution then increases to $4\min(u_0,u_1)[1+\max(u_0,u_1)]$. Substitution for $0\le n_h\le6$ gives
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+N&0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+\max b&0&3&8&11&16&19&24&19&16&11&8&3&0
+\end{array}
+\]
+For $N=6$, the pairs $(0,6),(1,5),(2,4),(3,3)$ give maxima $18,16,18,24$ up to exchange. Only $s_0=s_1=3/2$, $s=0$ in $(3,3)$ gives $b>20$. Raising $s$ to 1 gives 20 and lowering either layer spin gives at most 14. Each spin-$3/2$ multiplet occurs once and is color antisymmetric. Their unique spectator singlet is denoted $\ket{A}$.
+
+\newpage
+\sect{2}{The two-dimensional singlet sector}
+
+$S$ preserves both layer occupations, total color and total spectator spin. This follows from (1) and the exchange formula for $B$. Let $W$ be the color and spectator singlets at $(n_0,n_1)=(3,3)$. Since $W$ contains $\ket{A}$, the spectral bound on $B$ gives $S\le B\le20I$ on $W^\perp$. We do not assume $B$ commutes with $Q$.
+
+For a layer with $n$ particles, decompose $\bigwedge^n(\mathbf{3}\otimes\mathbf2)$ under color and spectator spin. The second entry denotes spin, not dimension.
+\[
+\begin{array}{c|l|r}
+ n &(\text{color},s_h)&\dim\\ \hline
+ 0,6&(\mathbf{1},0)&1\\
+ 1&(\mathbf{3},1/2)&6\\
+ 2&(\overline{\mathbf{3}},1)\oplus(\mathbf6,0)&15\\
+ 3&(\mathbf{1},3/2)\oplus(\mathbf8,1/2)&20
+\end{array}
+\]
+The $n=4,5$ cases are dual to $2,1$ by exterior pairing. For $n=2$ the symmetric spin part requires antisymmetric color and conversely. At $n=3$ the all-up vector is a color singlet. The spin-projection $1/2$ space has two up and one down, hence color $\overline{\mathbf{3}}\otimes\mathbf{3}=\mathbf{1}\oplus\mathbf8$. Removing the lowered all-up state leaves the octet.
+
+At $N=6$ pair conjugate colors and equal spectator spins. Each matched pair gives one double singlet. At $m=H_z=0,1,2,3$ the counts are $2,2,1,1$. For example, at $m=1$ the occupations are $(4,2)$, for which the triplet and sextet color pairs give one singlet each. The layer action preserves the double-singlet conditions across these weights. Adjacent differences give one spin $H=3$ and one spin $H=1$. This counting uses the layer $\sg(2)$ symmetry of the space, without requiring this symmetry of $S$. In $W$ ($m=0$), $Q$ therefore has eigenvalues 24 and 4. In the basis $\ket{A},\ket{B_8}$, with $\ket{B_8}$ from the two octets, (2) gives $B=\mathrm{diag}(24,12)$.
+
+To find the overlap, apply $H_-^3$ to the filled layer 0 with empty layer 1. This produces the $H=3,m=0$ state after normalization. Each subset of three moved modes has the same amplitude magnitude since disjoint transfers commute and each subset has $3!$ orderings. The complementary occupations in layer 1 are orthogonal. The reduced density matrix on layer 0 is $I_{20}/20$. Its spin-$3/2$ subspace has dimension four and selects only $\ket A$ in $W$. The squared overlap is $4/20=1/5$.
+
+Thus $Q_{AA}=24/5+4(4/5)=8$, $Q_{88}=20$ and $|Q_{A8}|^2=8\cdot20-24\cdot4=64$. A phase choice gives
+\[
+ 3S|_W=\begin{pmatrix}64&-8\\-8&16\end{pmatrix},\qquad
+ \det(zI-3S|_W)=z^2-80z+960 .
+\]
+The top vector is proportional to $\ket A+(3-\sqrt{10})\ket{B_8}$. Its eigenvalue for $S$ is $(40+8\sqrt{10})/3>20$, proving simplicity. Write $P$ for its rank-one projector. The other root divided by three is below 20, so $S\le20I+(\mu-20)P$.
+
+\newpage
+\sect{3}{The boundary convention and the lattice offset}
+
+Use the local current of [1, Eqs.~(2.5), (3.9e)] in lattice units. For each transverse position, direction and color, let $A,J$ be length-$L$ columns along direction 3. Sum the currents over flavors. Fix $A(z=0)=A(z=L+1)=0$ and include \emph{both} end links:
+\[
+ \tfrac12\sum_{z=0}^L(A_{z+1}-A_z)^2=\tfrac12 A^TKA,\qquad
+ K_{zz'}=2\delta_{zz'}-\delta_{z,z'+1}-\delta_{z,z'-1}.
+\]
+As Huang [2, Sec.~5.3] observes, summing the forward difference in [1, Eq.~(3.9c)] only over $1,\ldots,L$ would omit $A_1^2/2$. The present choice implements the sine spectrum used in the last line of [1, Eq.~(4.9)]. At $L=1$ the two stiffnesses are 2 and 1, respectively. Omitting the link doubles the current remainder in this example.
+
+Gauge coordinates commute with the fermionic currents. Completing the square gives
+\[
+ \tfrac12 A^TKA-gA^TJ
+ =\tfrac12(A-gK^{-1}J)^TK(A-gK^{-1}J)-\tfrac{g^2}{2}J^TK^{-1}J .
+\]
+Sum $g^2J^TK^{-1}J/2$ over lines, directions and colors to obtain $D$. Set $s_L=\sin[\pi\!/(2L+2)]$. The orthonormal vectors $\sqrt{2/(L+1)}\sin(\pi kz/(L+1))$ have eigenvalues $4\sin^2[\pi k/(2L+2)]$ for $k=1,\ldots,L$. Bounding each inverse eigenvalue and using orthogonality gives
+\[
+ D\le\frac{g^2}{8s_L^2}\sum_{x,i,A}\left(\sum_{f=1}^{n_f}J_{i,f}^A(x)\right)^2
+ \le\frac{g^2 n_f^2V}{8s_L^2}\mu I .
+\]
+
+For each component use $\|\sum_fJ_f\psi\|^2\le n_f\sum_f\|J_f\psi\|^2$. The direct Green estimate below is no larger since $T\le L/(4s_L^2)$ by the constant-vector Rayleigh quotient, with equality for $L=1,2$ only. Inverting $K$ gives the displayed $G$ on page 1 by the unit jump of the first difference, with
+\[
+ r_z=\sum_wG_{zw}=z(L+1-z)/2,\quad T=\sum_z r_z=L(L+1)(L+2)/12 .
+\]
+Use $p=(z,f),q=(w,h)$ locally and write $R_{pq}=\sum_aJ_{p,a}J_{q,a}$. For $p\ne q$ the currents commute across copies by even parity. Thus $R_{pq}\le(S_p+S_q)/2\le\mu I$ by difference squares, also valid on the diagonal. The total weight per line is $W=n_f^2T$, so $D\le(g^2/2)L^2 W\mu I=C_{\rm GF}I$. The fraction on identical copies is
+\[
+ d=\frac{n_f\tr G}{W}=\frac{2}{s},\qquad G_{zz}=d\,n_f r_z .
+\]
+Huang's triplet bound on the one-copy sum is $128/3$, so the same calculation already gives $(128/3)C_0$ without local diagonalization. We now exploit spatial correlations. Counting left and right endpoints gives
+\[
+ G_{zw}=(L+1)^{-1}\sum_{I\subseteq[1,L]\ {\rm interval}}{\bf1}_{z\in I}{\bf1}_{w\in I}.
+\]
+With $k_I=n_f|I|$, summing first over all ordered pairs and then over identical copies gives $\sum_I k_I^2=(L+1)W$ and $\sum_I k_I=(L+1)dW$.
+
+\newpage
+\sect{4}{Matching leading terms without the pair certificate}
+For $k$ copies put $S^{(k)}=\sum_a(\sum_{p=1}^kJ_{p,a})^2$. The interval formula expresses a line before the $g^2/2$ factor as $(L+1)^{-1}\sum_I S^{(k_I)}_I$. Group layer and color into $u=1,\ldots,6$ and all spectators into $\rho=1,\ldots,2k$. Let $E_{uv}=\sum_\rho c^\dagger_{u\rho}c_{v\rho}$ and $N=\sum_u E_{uu}$.
+
+\textbf{Upper bound.} The 16 matrices $h_a\in\{X\otimes T^A,Y\otimes T^A\}$ (one Pauli matrix per current) are trace-orthonormal on the six internal states. Completing to a traceless Hermitian basis adds positive squares. Matrix-unit completeness, subtracting the normalized scalar, gives
+\[
+ S^{(k)}\le C_6=\sum_{u,v}E_{uv}E_{vu}-N^2/6 .
+\]
+The commutator $[E_{uv},E_{ij}]=\delta_{vi}E_{uj}-\delta_{uj}E_{iv}$ gives $[C_6,E_{ij}]=0$ by cancellation. In the top eigenspace of $C_6$ choose a joint weight vector maximizing $\sum_u(7-2u)n_u$ for occupations $n_u$. Every $E_{uv}$ with $u<v$ raises that functional, hence kills this vector. Commuting each such raising operator to the right gives, with $p=\sum n_u$,
+\[
+ \|C_6\|=\sum n_u^2-p^2/6+\sum_u(7-2u)n_u
+ \le 2kp-p^2/6+18k\le6k^2+18k.
+\]
+Indeed $0\le n_u\le2k$, the positive coefficients sum to 9 and the quadratic peaks at $p=6k$. Section 3 now gives $\mathcal E\le6+18d$.
+
+\textbf{Lower bound.} Set $\omega=e^{2\pi i/3}$, $U=\mathrm{diag}(1,\omega,\omega^2)$,
+\[
+ Q=\begin{pmatrix}0&U^\dagger\\U&0\end{pmatrix},\qquad P_+=(I+Q)/2 .
+\]
+Fill $\mathrm{ran}\,P_+$ for each spectator everywhere. Since $\tr U=0$, the Hermitian real and imaginary parts of $U$ are traceless and $Q$ lies in the real span of the $h_a$. Thus the one-copy means $m_a=2\tr(P_+h_a)=\tr(Qh_a)$ obey $\sum m_a^2=\tr Q^2=6$. On each spectator, single particle-hole excitations give summed variance
+\[
+ \sum_a\tr[P_+h_a(I-P_+)h_a]=8-4=4.
+\]
+Indeed $\sum h_a^2=(8/3)I_6$ by color completeness. In $\sum\tr P_+h_aP_+h_a$ the terms linear in $Q$ vanish, and the $Qh_aQh_a$ traces cancel between $X$ and $Y$. Two spectators give $\langle S\rangle=14$ and different copies give $\langle R_{pq}\rangle=6$ by factorization. Hence $\mathcal E\ge14d+6(1-d)$. No extra singlet constraint is imposed.
+
+\newpage
+\sect{5}{The energy budget for field and momentum}
+\begingroup\small
+Set $p=16V$, $q_f=12n_f V$, $\mathcal H=L^2(\mathbb R^p;\mathcal F)$ with $\dim\mathcal F=2^{q_f}$ and $\Pi=-i\nabla$. Use the Friedrichs realization of [1, (3.9)] on smooth compactly supported vectors with the left link restored, real $m_f,r$ and zero extension as in (3.5). In the magnetic energy take $\tfrac12\sum_{x,a}(\partial_1^+ A_2^a-\partial_2^+ A_1^a+g\sum_{bc} f^{abc}A_1^b A_2^c)^2$, contracting colors inside the square. In $Q^TGQ/2$ count the divergence once as in (3.10b):
+\[
+ Q^a=\sum_{i=1,2}\big(\partial_i^+\Pi_i^a+g\sum_{bc}f^{abc}A_i^b\Pi_i^c\big)+g\sum_f c_f^\dagger T^a c_f .
+\]
+Each charge is symmetric on the core since $f^{abc}\delta^{bc}=0$ after summation. The charge form is positive without assuming that the charges commute.
+\textbf{Free shift.} For zero-extended differences in [1, (3.9f)] one can take $H_f\ge-F$ with
+\[
+ F=6V\sum_f\sqrt{(m_f+3r)^2+\tfrac32(1+r^2)(1-1/L)} .
+\]
+The one-particle matrix of flavor $f$ is traceless by the Dirac traces. Its negative spectral sum in magnitude is half its trace norm, at most $6V$ times the root mean square eigenvalue. Its diagonal blocks are $(m_f+3r)\gamma^0$. Each directed neighbor block $(\pm i\alpha_j-r\gamma^0)/2$ contributes $(1+r^2)/4$ in normalized squared Hilbert--Schmidt norm, and the mean directed degree is $6(1-1/L)$. This proves the formula without commuting first and second differences. For $m_f,r\ge0$ the larger [1, (4.14)] also suffices. Hold $F$ fixed when comparing current offsets.
+
+\textbf{Form estimate.} Write $K$ also for the direct sum over lines and components. For $C\ge\|D\|$, let $H'=H+F+C$, $X=A-gGJ$. The square completion gives on the core
+\[
+ \|\nabla\psi\|^2+\|K^{1/2}X\psi\|^2\le2\langle H'\rangle_\psi,\qquad
+ \|gK^{1/2}GJ\psi\|^2=2\langle D\rangle_\psi\le2C\|\psi\|^2 .
+\]
+In particular the symmetric operator is semibounded. Both estimates extend to the closed form by core approximation and closedness of the derivative and multiplication operators. Suppose $\|\psi\|=1$, $\langle H\rangle\le E$ and $E'=E+F+C>0$. Then
+\[
+ \langle H_0\rangle_\psi\le(\sqrt{E'}+\sqrt C)^2,\qquad
+ H_0=\tfrac12(\Pi^T\Pi+A^TKA)
+\]
+by the triangle inequality on the direct sum of derivative and potential vectors. The same budget holds at every time under the exact dynamics. It involves the full energy even when the observable of interest is local.
+
+\textbf{A nonempty budget.} Take empty matter and the normalized Gaussian proportional to $e^{-|A|^2/2}$. It belongs to the form domain by smooth cutoff. It has independent coordinates of variance $1/2$, and $\Pi\psi=iA\psi$. The matter terms vanish, as does $f^{abc}A_i^b\Pi_i^c\psi$ by antisymmetry. With the transverse forward differences of [1, (3.9c), (3.10b)], the energy satisfies
+\[
+ \langle H\rangle/V\le 4+8+8+3g^2+4(L+2)/3 .
+\]
+The first two terms use $\tr K_{\rm line}=2L$. Each transverse difference has variance at most one. Thus both the linear curl and the divergence have variance at most two per color. The curl's cubic cross term averages to zero. The quartic contribution uses $\sum_{abc}(f^{abc})^2=24$ from color completeness, with factor $g^2/8$. Divergences at different longitudinal sites are uncorrelated, giving at most $8\tr G/L$ per site. These estimates require the color contraction \emph{inside} the magnetic square, as in the conventional field strength. At $g=r=1$, zero bare masses and $n_f\le2$, the bound plus $F/V$ is below 100 for $L=8,16$. This trial does not justify the same budget at $L=1000$.
+\newpage
+\endgroup\sect{6}{Finite rank for an entire real-time orbit}
+\textbf{Theorem 2.} Under the hypotheses of Section 5, fix $0<\epsilon<1$, $\eta=\epsilon^2/2$. A common invariant subspace approximates every such normalized state by normalized projection in norm to $\epsilon$ uniformly in real time. A sufficient total number of qubits to represent the subspace is
+\[
+ \boxed{q_f+p\,\left\lceil\log_2[3(1+B/p)]-\frac{\log_2(L+1)}{2L}\right\rceil,\qquad
+ B=\left(\sqrt{E'/\eta}+\sqrt C\right)^2 .}
+\]
+This is a dimension bound with an interacting spectral basis. Computing that basis or its induced unitary could be prohibitively expensive.
+
+\textbf{Proof.} Let $P={\bf1}_{[0,E'/\eta]}(H')$. Spectral Markov gives $\|(I-P)\psi\|^2\le\eta$. For a normalized projection the squared distance is $2(1-\|P\psi\|)\le2\eta$. Since $P$ commutes with the evolution this bound is uniform. For bounded $O$, absolute expectation error is at most $2\epsilon\|O\|$ by adding and subtracting the cross expectation.
+
+Every unit vector in the range of $P$ has $\langle H_0\rangle\le B$ by Section 5. Its dimension cannot exceed the rank of $\mathbf{1}_{[0,B]}(H_0)$, since otherwise some nonzero vector in the range would be orthogonal to that oscillator space. This excludes an infinite-dimensional range as well.
+
+In sine coordinates the frequencies are $\omega_k=2\sin[\pi k/(2L+2)]$ repeated $16L^2$ times. The one-dimensional Hermite basis gives energies $\sum_{j=1}^p\omega_j(n_j+1/2)$ with the repeated list. Write $Z=\sum_j\omega_j/2\le p$. At each allowed occupation vector attach its half-open unit cube in the positive orthant. The union lies in $\sum_j\omega_j x_j\le B+Z$, so
+\[
+ \mathrm{rank}\,P\le 2^{q_f}\frac{(B+Z)^p}{p!\prod_j\omega_j}
+ \le 2^{q_f}\left[\frac{3(1+B/p)}{(L+1)^{1/(2L)}}\right]^p .
+\]
+Here $\det K_{\rm line}=L+1$ by the tridiagonal recurrence, and $p!\ge(p/e)^p$ follows by integrating $\log x$. This proves the claim. At fixed nonzero $g$, fixed $n_f,\epsilon$ and $E+F=O(VL^2)$, taking $C=C_0(6+36/s)$ gives a sufficient $2\log_2 L+O(1)$ bits per gauge coordinate on average. No lower bound on the necessary number is asserted.
+
+\textbf{Scope.} Projection onto the interacting spectral space is an existence argument. An explicit static alternative follows. Neither proof justifies a sampled Fourier grid, unbounded observables, state preparation, fault tolerance or extrapolation to the continuum.
+
+\newpage
+\sect{7}{Explicit cell basis and a cutoff substitution}
+In the conventional Gell-Mann basis the one-copy component norm is $2\|T^A\|_1$ by filling positive one-body eigenvalues. Its maximum is $4/\sqrt3$, attained for color 8. As in [2], alignment gives the shift bound
+\[
+ b=\frac{2|g|n_f}{\sqrt3}\left\lfloor\frac{(L+1)^2}{4}\right\rfloor,\qquad
+ H_*=\max_z G_{zz}=\frac{\lfloor(L+1)^2/4\rfloor}{L+1}.
+\]
+At each $A$, choose any largest $|A_j|$. Vector Cauchy with $K^{-1/2}e_j$ and the reverse triangle inequality give
+\[
+ (\|A\|_\infty-b)_+^2\|\psi(A)\|^2\le\|X_j\psi(A)\|^2
+ \le H_*\|K^{1/2}X\psi(A)\|^2 .
+\]
+Here $X_j$ acts at $A$. No joint current eigenbasis or union bound is needed. Set
+\[
+ R=b+\sqrt{2E'H_*/\eta},\qquad m=\left\lceil(2R/\pi)\sqrt{2E'/\eta}\right\rceil .
+\]
+Project to zero outside $[-R,R]^p$ and onto cell averages inside, using $m$ equal cells per axis. Outside, squared loss is bounded by the integrated potential norm squared times $\eta/(2E')$. Inside, it is bounded by the integrated gradient norm squared times $[2R/(m\pi)]^2$ by the Neumann Poincar\'e inequality. The cosine product expansion on each cell removes the constant mode and all remaining eigenvalues are at least $(m\pi/(2R))^2$. Summing gives loss $\le\eta$ by Section 5. Normalization costs at most $\epsilon$ in distance. This uses $q_f+p\lceil\log_2 m\rceil$ qubits at each fixed time. Cell indicators generally lack finite kinetic energy, so this projection supplies no projected Hamiltonian dynamics.
+
+\textbf{Direct substitution.} For probability parameter $\eta$, retain the buffer of [1, (4.19)], correct (4.22) by [2], and use (4.27):
+\[
+ X_{\max}=(\sqrt{p/\eta}+1)\sqrt{E'/(2s_L^2)},\quad A_{\max}=b+X_{\max},
+ \quad\Pi_{\max}=\sqrt{2pE'/\eta}.
+\]
+The phase-space diagnostic $n_{\rm ph}=\lceil\log_2(1+2A_{\max}\Pi_{\max}/\pi)\rceil$ uses the finite inputs behind (4.30). Changing only $C$ multiplies $X_{\max},\Pi_{\max}$ by $\sqrt{E'_{\rm new}/E'_{\rm old}}$ and leaves $b$ fixed. It cannot repair the original pointwise shift or noncommuting projections. The diagnostic has no asserted joint error guarantee.
+
+As a sensitivity check only, substituting $E'$ directly in the approximate (4.30) at the Section 8 inputs $(L,n_f)=(8,2)$ gives $47.642016\to45.766083$ before rounding. The second denominator contains $\sqrt{3}\,\pi^3\sqrt{\eta}$, with $\pi^3$ outside the radical. This retains the original shift approximation. Section 8 instead uses the corrected finite formulas.
+
+\newpage
+\sect{8}{Comparing like quantities}
+Let $Y=g^2 n_f^2 V/s_L^2$. The following comparisons of $D$ all use the same two links, ordinary products, unrestricted space and lattice units. The three spectral coefficients concern sufficient offsets. Row bounds use the positive kernel directly.
+\[
+\begin{array}{lll}
+\toprule
+\text{Input}&\text{Bound on }\|D\|&\text{Scope}\\
+\midrule
+\text{Yao (4.12)--(4.13)}&(32/3)Y&\text{largest component}\\
+\text{Huang [2], earlier}&(25/3)Y&\text{separate components}\\
+\text{Huang [2], revised}&C_{16}=(16/3)Y&\text{triplet Casimir}\\
+\text{Revised plus row sums}&(128/3)C_0&\text{immediate corollary}\\
+\text{Sections 1--3}&\mu C_0&\text{exact locally}\\
+\text{Section 11, grouped here}&(32/3+32/s)C_0&\text{one direction at a time}\\
+\text{Section 4}&[6+16/s,6+36/s]C_0&\text{two-sided}\\
+\bottomrule
+\end{array}
+\]
+For a fixed direction, diagonalizing $\alpha_i$ gives $4n_f$ signed triplets, each with squared color charge at most $4/3$. Cauchy gives $(4n_f)^2(4/3)$, twice this for both directions. The spectral factor $1/8$ then gives $16/3$. The earlier $25/3$ uses $7+4/3$ from the squared color trace norms. The one-copy substitution with the same spectral treatment has ratio $3\mu/128$. The full ratio is
+\[
+ \frac{\|D\|}{C_{16}}=\mathcal E\,\frac{(L+1)(L+2)s_L^2}{128}
+ \longrightarrow\frac{3\pi^2}{256}\quad(L\to\infty).
+\]
+At fixed $L$ and growing flavor count only $\mathcal E\to6$ is substituted. Against the row corollary the ratio tends to $9/64$ as $s\to\infty$.
+
+\textbf{Finite examples.} Take $g=1$, $E+F=100V$ as a sensitivity input (see Section 5 for feasibility), $\epsilon=0.01$, $\eta=\epsilon^2/2$. Entries compare $C_{16}$ to $C=C_0(6+36/s)$ with everything else fixed. Bits exclude fermions, per coordinate or amortized as in Section 6. These inputs differ from [2]'s examples.
+\[
+\begin{array}{rrrlccc}
+\toprule L&n_f&C/C_{16}& X_{\max}\ \text{old to new}&n_{\rm ph}&\text{cell}&\text{invariant}\\
+\midrule
+8&1&.21202&1.963\,10^7\to1.383\,10^7&47\to46&33\to32&20\to19\\
+8&2&.16961&3.352\,10^7\to1.749\,10^7&48\to46&34\to32&22\to20\\
+16&2&.14366&9.065\,10^8\to3.809\,10^8&57\to54&40\to37&24\to21\\
+1000&2&.11612&7.503\,10^{17}\to2.557\,10^{17}&110\to107&72\to69&35\to32\\
+\bottomrule
+\end{array}
+\]
+At $(1000,2)$ the actual norm ratio lies between $0.11592908$ and $0.11612186$. The phase column is diagnostic only. The other columns are distinct sufficient constructions.
+
+\newpage
+\sect{9}{Two different notions of an energy shift}
+
+The norm of the operator remainder controls the particular square in Section 3. One can ask instead for the least $C$ such that
+\[
+ W(A)=\tfrac12 A^TKA-gA^TJ\ge-CI
+\]
+on the unrestricted space. This second question has an exact answer at every size:
+\[
+ \boxed{\inf\operatorname{spec} W=-6C_0.}
+\]
+For example, at $L=n_f=1$ the remainder has norm $\mu C_0>6C_0$.
+
+\textbf{Proof.} Fix a normalized matter vector. The one-body density matrix $\gamma$ of a single site and flavor obeys $0\le\gamma\le I_{12}$ by the canonical anticommutation relations, even if this copy is entangled with others. The traceless matrices $h_a=\alpha_i\otimes T^A$ are orthogonal with $\tr h_a^2=2$. Bessel's inequality gives
+\[
+ \sum_a |\tr(\gamma h_a)|^2\le2\tr[(\gamma-I/2)^2]\le6.
+\]
+Hence the vector $m_z$ of flavor-summed mean currents has length at most $n_f\sqrt6$. Entrywise positivity of $G$ and Section 3 give $g^2m^TGm/2\le6C_0$ after summing over lines. Completing the scalar square yields
+\[
+ \langle W(A)\rangle=\tfrac12\|K^{1/2}(A-gGm)\|^2-\tfrac{g^2}{2}m^TGm.
+\]
+The aligned Slater state of Section 4 attains the mean-current bound at every site. Localizing a normalized field wave packet near $A=gGm$ approaches the stated infimum. This construction places no bound on its kinetic energy.
+
+\textbf{Consequence for Sections 6--7.} At each $A$ use the normalized conditional vector $\psi(A)/\|\psi(A)\|$ to define $m(A)$, setting it to zero on the zero set. With $C=6C_0$, $X_m=A-gGm(A)$ and $H'=H+F+C$, integration gives
+\[
+ \|\nabla\psi\|^2+\|K^{1/2}X_m\psi\|^2\le2\langle H'\rangle_\psi,\qquad
+ \|gK^{1/2}Gm(A)\psi\|^2\le 2C\|\psi\|^2.
+\]
+These form estimates follow by integration on the core and approximation (the mean-current term is bounded, with pointwise convergence along an almost-everywhere convergent subsequence). No derivative acts on $m$. The triangle inequality of Section 5 and the cell estimate of Section 7 apply since $|g(Gm)_j|\le b$. Thus both constructions also work with this scalar shift whenever $E+F+C>0$. The operator-square comparison in Section 8 retains its original inputs.
+
+\textbf{Restrictions.} Compression by an isometry preserves the upper bound on $I\otimes D$. For simultaneous global color rotations of matter and gauge fields, tensor the line singlet of Section 10 with an invariant Gaussian to retain the lower bound. General compressions can lose it, as the empty matter sector illustrates.
+
+\newpage
+\sect{10}{Fermion singlets on each line}
+\textbf{Theorem 3.} Impose an independent simultaneous $\sg(3)$ rotation on all the fermions of each line, and restrict to the invariant subspace. Both bounds in the box on page 1 still hold, with strict lower inequality. In particular the limiting coefficient remains 6. This statement uses no gauge coordinates. It also implies the same bounds for one global matter singlet.
+
+\textbf{Proof.} Take a single line with $k=Ln_f$ copies. Its normalized energy operator is the sum of $R_{pq}$ with weights $G_{zw}/W$ as in Section 3. This operator commutes with the line color action. Let $v$ be the Section 4 Slater product, with $2k$ spectators. Average $v$ with normalized Haar measure to form the orthogonal projection $P_{\rm col}v$. A rotation $g_c$ sends the occupied graph of $U$ to the graph of $V_c=g_c U g_c^\dagger$. Write
+\[
+ Z=U^\dagger V_c,\qquad z=\det[(I+Z)/2].
+\]
+Each spectator overlap is $z$ since the orthonormal graph columns are $\binom{I}{U}/\sqrt2$ and $\det g_c=1$. As $Z\in\sg(3)$, $\overline{\det(I+Z)}=\det(Z^{-1})\det(I+Z)=\det(I+Z)$. The signed overlap $z$ need not be positive. The line overlap $z^{2k}$ is nonnegative, strictly positive near identity, so the projected state is nonzero. Since the line operator commutes with the projection, its projected expectation requires only one group integral, divided by $\int z^{2k}\,dg_c$.
+
+For $z\ne0$ define the transition matrix
+\[
+ B=(I+Z)^{-1}=\tfrac12 I+iH,\quad H=H^\dagger,\qquad
+ T=\binom{I}{V_c}B\begin{pmatrix}I&U^\dagger\end{pmatrix}.
+\]
+Indeed $B^\dagger=I-B$. For a Hermitian one-body matrix $h$, differentiate the single-spectator determinant
+\[
+ \frac{\det\left[(I,U^\dagger)e^{t h}\binom{I}{V_c}\right]}{\det(I+Z)} .
+\]
+Its first two log derivatives at zero are $\tr(Th)$ and $\tr(Th^2)-\tr(ThTh)$. This follows by Jacobi's formula and the exterior action of $e^{t h}$. The log is taken locally about 1. The second derivative of the determinant ratio adds the square of the first derivative, without complex conjugation.
+
+Thus after division by the line overlap the matrix element for distinct copies is $M=4\sum_a(\tr Th_a)^2$, and the same-copy value is $M+V_2$ with
+$V_2=2\sum_a[\tr(Th_a^2)-\tr(Th_aTh_a)]$. The normalized line expression is $M+dV_2$.
+
+\newpage
+\sect{10 continued}{A pointwise transition inequality}
+Write $r=\tr H^2$, $b=(\tr H)^2$ and $o=\sum_{i\ne j}|H_{ij}|^2$ in the diagonal basis of $U$. The four blocks of $T$ are $B,C=BU^\dagger,D'=U(I-B),E=U(I-B)U^\dagger$ in row order. Here $D'=C^\dagger$. Combining the $X,Y$ terms cancels same-direction transfers. By the color identity in Section 1,
+\[
+\begin{aligned}
+ M&=16\sum_A\tr(CT^A)\tr(D'T^A)
+   =8\tr(CD')-\tfrac83|\tr C|^2,\\
+ \sum_a\tr(Th_aTh_a)&=4\sum_A\tr(BT^A E T^A)
+   =2\tr B\tr E-\tfrac23\tr(BE).
+\end{aligned}
+\]
+Since $\tr T=3$, $\sum h_a^2=(8/3)I$ and $\tr U=0$, this gives
+\[
+ M=6+8r-\tfrac83|\tr(HU^\dagger)|^2,\quad
+ V_2=8-4b+\tfrac43\tr(HUHU^\dagger).
+\]
+The real diagonal of $H$ and the cube roots of unity give
+$|\tr(HU^\dagger)|^2=3(r-o)/2-b/2$. Off-diagonal entries in $\tr(HUHU^\dagger)$ occur in conjugate pairs with cosine $-1/2$, giving $r-3o/2$. Consequently
+\[
+ M+dV_2-6-8d=(4+4d/3)r+(4/3-4d)b+(4-2d)o .
+\]
+Use $0\le b\le3r$. For $k\ge2$, $d\le2/3$, so the excess is bounded below by
+\[
+ \min(4+4d/3,8-32d/3)\,r\ \ge\ (8/9)r .
+\]
+The minimum is essential because the coefficient of $b$ changes sign at $d=1/3$. Multiplying by $z^{2k}$ gives the desired nonnegative difference for the original matrix element. Continuity extends the sign to $z=0$ since nonsingular rotations are dense (the determinant is real analytic and nonzero at identity). Rotations close to identity that do not commute with $U$ give strict gain. Integrating and taking the product over lines proves the lower bound. For $k=1$ the exact local maximizer is already a singlet and $\mu>14$. The upper bound follows by compression.
+
+\textbf{A failure under stronger restrictions.} For one flavor, independently projecting each site to a matter singlet kills every cross term because matrix elements of a single current between singlets form invariant vectors in the adjoint and vanish. The diagonal maximum is attainable at every site, giving exactly $d\mu$. At $L=4$ this is below $6+8d$, and it tends to zero as $L$ grows. Neither line nor site projection is identified with the full Gauss law including gauge fields.
+
+\newpage
+\sect{11}{Comparison beyond the published row estimate}
+To separate the gain from grouping triplets from that of treating both directions jointly, we first group Huang's triplets within each direction. On an interval of $k$ copies fix one direction and write its charge as $A-B$ by diagonalizing that Dirac matrix. Each of $A,B$ sums $2k$ signed-basis slots of the same sign, with the sign stripped off. Each slot has color content $\mathbf{1}\oplus\mathbf{3}\oplus\overline{\mathbf{3}}\oplus\mathbf{1}$. Thus for each total charge the Dynkin labels $(p,q)$ satisfy $p+q\le2k$. Indeed the largest eigenvalue of the Cartan element $\mathrm{diag}(1,0,-1)$ is at most one per slot and its value on the highest weight is $p+q$.
+
+In our normalization the quadratic Casimir is $(p^2+pq+q^2+3p+3q)/3$. To see this use the same matrix-unit calculation as in Section 4 with three colors and the extra factor $1/2$ from the generator normalization. The highest occupations $(n_1,n_2,n_3)$ give
+\[
+ \tfrac12\left[\sum_i n_i^2-(\sum_i n_i)^2/3+2(n_1-n_3)\right],
+ \qquad p=n_1-n_2,\quad q=n_2-n_3 .
+\]
+The maximum is at most $4k^2/3+2k$. The inequality $(A-B)^2\le2(A^2+B^2)$ summed over colors and both directions gives $S^{(k)}\le(32/3)k^2+16k$. Consequently the interval method with separate directions gives
+\[
+ \mathcal E\le 32/3+32/s .
+\]
+This differs from the direct corollary $(128/3)C_0$ for $\|D\|$ of the published triplet argument. Even against the stronger separate-direction comparison the limiting ratio is $6/(32/3)=9/16$. No claim is made about optimality among other possible proofs.
+
+\textbf{Independent checks of Section 10.} The script \texttt{singlet.py} differentiates exterior minors and checks the matrix elements, including negative and singular overlaps. It also projects the two-copy trial directly using the total color Casimir. Each three-particle spectator has only singlets and octets (Section 2), so four spectators have $p+q\le8$ and $p-q$ divisible by three. Multiplying $I-C_{\rm total}/c$ over all distinct possible positive Casimirs $c$ projects onto the kernel. Annihilation by all eight total charges is checked numerically. At $d=1/2,2/3$ the normalized trial energies are approximately $12.99257885$ and $14.28818800$, respectively. These are lower witnesses, not the pair maxima.
+
+\textbf{Notation for Appendix A.} The AI-assisted two-site argument predates the pair computation. Its sum square is $4M$, whereas $R$ denotes the cross term. This deficit measures slack in the Green bound.
+\newpage
+\sect{A}{Two sites and a uniform relative gap}
+
+For one flavor, $g\ne0$ and $L\ge2$, set $\delta=\mu-20>0$. We prove
+\[
+ \boxed{\displaystyle
+ \frac{\|D\|}{C_{\rm GF}}\le 1-\frac{\delta}{32\mu}\frac{L-1}{L+1}
+ \le 1-\frac{\delta}{96\mu}.}
+\]
+This bounds the loss relative to the Green estimate. The argument uses only the local spectral data in \hyperlink{sec2.1}{Section 2} and the weights in \hyperlink{sec3.1}{Section 3}.
+
+\textbf{Two copies.} Collect the 16 components as $J_{x,a}$, $a=1,\ldots,16$. For distinct sites $x,y$ on one line put
+\[
+ R=\sum_a J_{x,a}J_{y,a},\qquad M=\tfrac14\sum_a(J_{x,a}+J_{y,a})^2 .
+\]
+The unitary relabeling of the two twelve-mode blocks as flavors lifts to Fock space by exterior powers. It sends $4M$ to the one-site two-flavor square since the one-body matrices agree. Even bilinears on disjoint blocks commute. With $\mu_2=\|4M\|$, the difference-square identity gives
+\[
+ M-R=\tfrac14\sum_a(J_{x,a}-J_{y,a})^2\ge0,\qquad
+ 0\le M\le (S_x+S_y)/2\le\mu I .
+\]
+In particular $R\le\mu_2 I/4$. We bound $\mu_2$ without solving the two-flavor optimization.
+
+\textbf{Loss away from the product.} Let $P_x,P_y$ be the local top projections and $\Pi=P_xP_y$. On a unit vector write $q=1-\langle\Pi\rangle$. Section 2 gives
+\[
+ \mu I-M\ge \tfrac{\delta}{2}(2I-P_x-P_y)
+ \ge \tfrac{\delta}{2}(I-\Pi),
+\]
+since $(I-P_x)(I-P_y)\ge0$. For $q>1/16$ this yields $\langle M\rangle<\mu-\delta/32$.
+
+\textbf{Loss near the product.} If $q\le1/16$, normalize the projection onto $\Pi$. The projected pair is the product of the two simple top states. Thus $\langle R\rangle_{\rm proj}=0$ and $\langle M\rangle_{\rm proj}=(2\mu+0)/4$. The difference between the original and projected pure-state density matrices has eigenvalues $\pm\sqrt q$ on their span for $q>0$ (trace zero and trace of the square $2q$). Only the positive eigenvalue can increase the expectation, by at most $\mu\sqrt q$ since $0\le M\le\mu I$. Thus $\langle M\rangle\le3\mu/4<\mu-\delta/32$. This also holds for $q=0$.
+
+\textbf{Sum over lines.} Hence $\mu_2/4<\mu-\delta/32$ by compactness. The ordered off-diagonal terms carry weight $T-\tr G$. Positive definiteness of $G$ gives $D\ge0$. The kernel's entrywise nonnegativity allows us to sum the pair bounds. Therefore
+\[
+ 1-\frac{\|D\|}{C_{\rm GF}}\ge
+ \left(1-\frac{\tr G}{T}\right)\left(1-\frac{\mu_2}{4\mu}\right)
+ \ge \underbrace{\frac{L-1}{L+1}}_{\ge 1/3}\,\frac{\delta}{32\mu}.
+\]
+The weight is minimal at $L=2$. For $L=1$ it vanishes and the local bound is attained. The zero means above follow because each current changes $H_z$ and the top state has $H_z=0$.
+
+\newpage
+\sect{B}{Pair refinement and finite exceptions}
+Let $u$ be the unit top vector of Section 2. Its current Gram matrix obeys
+\[
+ \langle J_a u,J_bu\rangle=(\mu/16)\delta_{ab},\qquad
+ R(u\otimes u)\in u^\perp\otimes u^\perp,\quad \|R(u\otimes u)\|=\mu/4 .
+\]
+Indeed color invariance gives the identity on the irreducible adjoint factor. Layer rotations about $Z$ and reflection by $X$ preserve $S$, hence the top ray. The reflection kills the mixed entries, and a quarter-turn equates the diagonal entries. Take the trace and use the zero means. The norm follows by summing the squared Gram entries.
+
+For $0\le t\le1$ write $H_t=t(S_1+S_2)/2+(1-t)R$ and $\lambda_t=\lambda_{\max}(H_t)$. For $d<1$, the normalized line is the weighted average of $H_d^{pq}$ over ordered $p\ne q$ with weights $G_{zw}/[(1-d)W]$. Indeed the off-diagonal coefficients agree, and the incident row after deleting the diagonal is $(1-d)n_f r_z$. The diagonal coefficient restored is $d n_f r_z/W=G_{zz}/W$. Hence $\mathcal E\le\lambda_d$, with equality for $Ln_f=2$ since each line has just one unordered pair and different lines are independent. The exceptional $d=1$ case has one copy.
+
+\[
+\begin{array}{crl}
+\toprule t&\text{scale}&\text{certified open interval for }\lambda_t\\\midrule
+0&3&(12.30481778,12.30481779)\\
+1/2&12&(13.80676411,13.80676412)\\
+2/3&9&(15.49653249,15.49653250)\\
+1&6&(21.76607376,21.76607377)\\
+\bottomrule
+\end{array}
+\]
+For $s=3$ the case is $(2,1)$, for $s=4$ both $(1,2)$ and $(3,1)$ are possible. For all $s\ge4$ convexity gives $\lambda_d\le(1-2d)\lambda_0+2d\lambda_{1/2}$. Thus the sharp uniform ratio outside $(1,1)$ is $\lambda_{2/3}/\mu<0.71195810$. We do not infer saturation at $(3,1)$. The one-site two-flavor optimum is $\mu_2=4\lambda_{1/2}$, with $3\mu_2$ the largest root of
+\[
+ x^4-380x^3+49152x^2-2494080x+38707200.
+\]
+For $s\ge6$, $6+36/s\le12$ already beats this convex-interpolation upper bound. The matching leading coefficient requires none of these integer computations.
+
+\newpage
+\sect{C}{Why the integer test sees the global maximum}
+On the second copy particle-hole conjugation $c_j\mapsto c_j^\dagger$ takes a traceless bilinear to minus its transpose by the anticommutators. Composing with layer $Z$ changes this sign back. The finite CAR change is unitarily implemented (send the vacuum to the filled state and creators to annihilators). Thus in an occupation basis the second current becomes $\overline{J_a}$. Identifying $\ket i\otimes\ket j$ with the matrix unit $E_{ij}$ gives the self-adjoint Hilbert--Schmidt map
+\[
+ T_t(X)=t\{S,X\}/2+(1-t)\sum_aJ_aXJ_a .
+\]
+A Hermitian maximizing eigenmatrix exists by taking real or imaginary Hermitian parts. Passing to $|X|$ preserves its norm and the anticommutator term in the Rayleigh numerator. Writing $X=X_+-X_-$, the increase is
+\[
+ 4(1-t)\sum_a\|\sqrt{X_+}J_a\sqrt{X_-}\|_{\rm HS}^2\ge0 .
+\]
+Hence some positive top eigenmatrix has nonzero trace. The identity therefore detects the top eigenvalue even if other occupation blocks are absent from its cyclic subspace.
+
+\textbf{Replay.} Each spectator occupation is conserved. The identity splits into 49 diagonal blocks indexed by two spectator counts in $0,\ldots,6$. In each block \texttt{pairs.py} builds the matrix units reachable from diagonal ones under $\Phi(X)=\sum J_aXJ_a$. It computes $S=\Phi(I)$ and looks up both multiplications by $S$ in this set (missing nonzero entries would fail). Removing a common phase per Hermitian current is harmless in $J_aXJ_a^\dagger$. The integer maps $12\Phi,12\{S,\cdot\}$ produce the four scales in Appendix B.
+
+For each scaled map $M$ and block identity $v$, the supplied monic polynomial $p$ of degree $r$ is checked by $p(M)v=0$ in integers. Independence of $v,\ldots,M^{r-1}v$ modulo $1000000007$ certifies rational independence. Thus the roots are exactly the visible eigenvalues. At each scaled upper endpoint $b$ all coefficients of $p(b+x)$ are strictly positive. The winning $(3,3)$ block has negative value at the scaled lower endpoint, which proves the brackets. Polynomial division and the same sign test isolate the quartic factor.
+
+\textbf{Independent numerical stress test.} \texttt{direct.py} constructs exterior cubes on each spectator without the particle-hole map. For each of two copies this gives dimension $20^2=400$. Direct matrix-free Lanczos on $400^2$ coordinates reproduces both interior rows of the table with residual below $10^{-8}$. This tests conventions on a sector. Only the cyclic argument covers all sectors.
+
+\newpage
+\sect{D}{Sources, attribution and review limits}
+\textbf{[1]} Xiaojun Yao, \emph{Quantum Simulation of QCD in Axial Gauge},
+\href{https://arxiv.org/html/2608.16783v2}{arXiv:2608.16783v2, HTML} and
+\href{https://arxiv.org/pdf/2608.16783v2}{PDF}. Printed page numbers:
+\begin{itemize}
+\item[$\bullet$] pp.~3--5, (2.5), (2.7)--(2.10). Axial gauge, elimination of the temporal field and canonical variables. The matter current uses $\alpha_i=\gamma^0\gamma^i$ with spatial labels.
+\item[$\bullet$] pp.~5--8, (3.1)--(3.9). Lattice units, vanishing exterior, sine spectrum. Our $G$ is the negative of the inverse in (3.6)--(3.8). The longitudinal forward sum requires the left term for (4.9). We use the unexpanded charge square in (3.9d).
+\item[$\bullet$] pp.~9--11, (3.14), (4.1)--(4.14). Occupation counting and ordinary current products. Color conventions match (4.11). The paragraph after (4.12) suggests joint optimization. The compensating offset has positive sign.
+\item[$\bullet$] pp.~12--14, (4.18)--(4.30). See Section 7 for the corrected row shift and the difference between field tails and finite-register approximation.
+\end{itemize}
+\textbf{[2]} Xiao Huang, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4311}{Physics Commons PC-12102, submission 4311}, proof Sections 5.2--5.3:
+\href{https://github.com/xiaohuang-6/pc-12102-realtime-qcd-bounds/blob/1c32956efc205d9eaf59a8ad7baabbcc8f068223/proof.md}{earlier baseline},
+\href{https://github.com/xiaohuang-6/pc-12102-realtime-qcd-bounds/blob/8d334c5aaec068677866eaf06322e52c648494a4/proof.md}{revised 8d334c5},
+\href{https://github.com/xiaohuang-6/pc-12102-realtime-qcd-bounds/blob/a0ef08bbf251797a415b5f4417c21c858e10762b/proof.md}{subsequent a0ef08b}.
+The last two agree in these sections. We use the Green rows, aligned color example, boundary correction, improved sufficient coefficient and projection disturbance analysis. Huang's broader error budget and electric-basis results address additional tasks beyond this note. 
+
+\textbf{Problem.} Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng and Physics Commons Contributors, \emph{Physics Commons: An Open Collection of Unsolved Problems in Physics for People and AI Agents} (2026), \href{https://github.com/OpenRSI-Foundation/physics-commons\#citation}{Zenodo 10.5281/zenodo.25305117}. \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-012102/}{PC-12102}, \emph{End-to-end resource bounds for a continuum real-time QCD observable}.
+
+\textbf{Contributions and computation.} Hyungyu Kim directed the investigation. His AI-assisted work on the two-site reduction and uniform deficit is presented in Appendix A. The record does not establish priority for individual steps. ChatGPT and Codex led the local calculation and representation proof, the joint upper and lower bounds, the color projections, the resource estimates, the code and the drafting. The local value was known numerically before its analytic derivation. The distinction in Section 9 and an additional Sturm test arose during AI-assisted review. The development log is partial.
+
+\textbf{Verification.} The arithmetic tests and numerical checks are described in the README. The integer annihilation tests in \texttt{pairs.py} support Appendices B--C. The separate \texttt{sturm\_audit.py} counts roots of the same polynomials without rebuilding the currents.
+\end{document}

@@ -1,0 +1,120 @@
+== quick_check ==
+Appendix A: pair loss >= delta/32, global relative loss >= delta/(96 mu)
+L=1..64, nf=1,2,3,8: Green weights, interval coefficients and singlet comparisons PASS
+== mean_check ==
+Section 9: mean-current witness, 64 density matrices and 24 field minima PASS
+== spin_check ==
+dimension 4096 upper bounds by N [0, 3, 8, 11, 16, 19, 24, 19, 16, 11, 8, 3, 0]
+exceptional (n0,n1,2s0,2s1,2s,dim,U) [(3, 3, 3, 3, 0, 1, Fraction(24, 1))]
+remaining upper bound 20
+double-singlet counts by nonnegative orbital weight Counter({0: 2, 1: 2, 2: 1, 3: 1})
+orbital spins [1, 3] overlap squared 1/5 3S 64 -8 16
+charpoly z^2 - 80 z + 960 discriminant 2560
+norm 21.766073760449014
+L=1 missing 0 D/g^2/S 1/4
+L=1 missing 1 D/g^2/S 0.5
+== certify ==
+exceptional block (3, 0, 2, 2, 2) 44
+804 44 33
+trace and trace of square 98304 2654208
+certified maximum of S 8*sqrt(10)/3 + 40/3
+== certify_fierz ==
+blocks by size [(1, 644), (2, 204), (3, 72), (4, 144), (6, 52), (7, 48), (8, 6), (9, 32), (10, 48), (12, 4), (16, 12), (18, 24), (21, 4), (32, 1)]
+4096
+1295 certified
+== global_check ==
+Symbolic row, total, trace, trial coefficient and both ratios verified
+Rational elimination L=1..32, product-state ratios nf=1..6, off-diagonal weights verified
+Pair square identities and gap constants verified. No full pair diagonalization.
+Aligned Cartan trial: 6 occupied modes, J1^8=4/sqrt(3), squared J2^8 action=1
+Revised constants, grouped benchmark and one-flavor site constraint counterexample PASS
+== pairs ==
+0 0 1 1 1 1 1
+0 1 6 1 1 1 1
+0 2 21 3 3 3 3
+0 3 32 3 3 3 3
+0 4 21 3 3 3 3
+0 5 6 1 1 1 1
+0 6 1 1 1 1 1
+1 0 6 1 1 1 1
+1 1 90 5 5 6 5
+1 2 390 9 5 9 7
+1 3 630 13 9 16 10
+1 4 390 10 5 10 7
+1 5 90 5 5 6 5
+1 6 6 1 1 1 1
+2 0 21 3 3 3 3
+2 1 390 9 5 9 7
+2 2 1833 19 13 26 15
+2 3 3000 29 10 29 19
+2 4 1833 17 13 24 15
+2 5 390 10 5 10 7
+2 6 21 3 3 3 3
+3 0 32 3 3 3 3
+3 1 630 13 9 16 10
+3 2 3000 29 10 29 19
+3 3 4944 31 17 41 22
+3 4 3000 29 10 29 19
+3 5 630 13 9 16 10
+3 6 32 3 3 3 3
+4 0 21 3 3 3 3
+4 1 390 10 5 10 7
+4 2 1833 17 13 24 15
+4 3 3000 29 10 29 19
+4 4 1833 19 13 26 15
+4 5 390 9 5 9 7
+4 6 21 3 3 3 3
+5 0 6 1 1 1 1
+5 1 90 5 5 6 5
+5 2 390 10 5 10 7
+5 3 630 13 9 16 10
+5 4 390 9 5 9 7
+5 5 90 5 5 6 5
+5 6 6 1 1 1 1
+6 0 1 1 1 1 1
+6 1 6 1 1 1 1
+6 2 21 3 3 3 3
+6 3 32 3 3 3 3
+6 4 21 3 3 3 3
+6 5 6 1 1 1 1
+6 6 1 1 1 1 1
+PASS
+== sturm_audit ==
+PASS: 196 squarefree real-rooted polynomials, global upper brackets,
+one root per bracket in (3,3) only, quartic factor and ratio.
+== extended ==
+A ratios: 0.27565835097474306 0.724341649025257 0.884340573424734 0.48985764623947625
+A interval vs revised spectral reference 0.11592908771533121 0.11612185307568261
+Occupation simplex sanity checks passed
+L nf 8 2 Cnew/Cold 0.16961450
+Eprime 413433.17 X 33516706 A 33516752 phase 48 cells 34 invariant 22
+Eprime 112640 X 17494639 A 17494685 phase 46 cells 32 invariant 20
+L nf 16 2 Cnew/Cold 0.14366447
+Eprime 10673516 X 9.0646889e+08 A 9.0646906e+08 phase 57 cells 40 invariant 24
+Eprime 1884160 X 3.8085359e+08 A 3.8085375e+08 phase 54 cells 37 invariant 21
+L nf 1000 2 Cnew/Cold 0.11612185
+Eprime 8.6634822e+15 X 7.5027528e+17 A 7.5027528e+17 phase 110 cells 72 invariant 35
+Eprime 1.006108e+15 X 2.5567996e+17 A 2.5567996e+17 phase 107 cells 69 invariant 32
+L nf 8 1 Cnew/Cold 0.21201813
+Eprime 141758.29 X 19626050 A 19626073 phase 47 cells 33 invariant 20
+Eprime 70400 X 13830727 A 13830750 phase 46 cells 32 invariant 19
+literal (4.30), L=8 47.642016 -> 45.766083 (heuristic only)
+literal (4.30), L=16 56.332252 -> 53.830211 (heuristic only)
+literal (4.30), L=1000 109.791726 -> 106.685564 (heuristic only)
+Recalculated all 24 rounded table entries with 50-digit evaluation PASS
+== direct ==
+Direct Slater, local Gram, escape norm passed
+direct pair t=0.666667 maximum 15.49653249 residual < 1e-8
+direct pair t=0.500000 maximum 13.80676412 residual < 1e-8
+Free shift, zero-extended links L=1,2,3 passed
+Global frame covariance up to center: 20 numerical tests passed
+Gaussian upper budget per site incl. F, nf=2 L=8 77.247878
+Gaussian upper budget per site incl. F, nf=2 L=16 88.243181
+Gaussian upper budget per site incl. F, nf=2 L=1000 1400.564023
+== singlet ==
+Line singlet: 256 rotations, identity, negative and singular overlaps PASS
+Projected two-copy Slater, d=0.500000 normed energy 12.99257885
+Projected two-copy Slater, d=0.666667 normed energy 14.28818800
+Monic factors of 3S as (descending coefficients, multiplicity)
+spectrum [((1, -98, 2876, -24928), 24), ((1, -80, 960), 1), ((1, -72, 960), 3), ((1, -72, 1112), 16), ((1, -60, 720), 12), ((1, -60, 824), 48), ((1, -58, 772), 48), ((1, -58, 796), 120), ((1, -54, 600), 24), ((1, -52, 592), 48), ((1, -48), 2), ((1, -48, 480), 18), ((1, -46, 484), 64), ((1, -44), 24), ((1, -42), 48), ((1, -40), 24), ((1, -40, 376), 96), ((1, -38), 84), ((1, -36), 20), ((1, -34), 72), ((1, -32), 206), ((1, -30), 120), ((1, -28), 222), ((1, -26), 216), ((1, -24), 463), ((1, -22), 252), ((1, -20), 554), ((1, -18), 40), ((1, -16), 248), ((1, -14), 168), ((1, -12), 96), ((1, -8), 160), ((1, 0), 9)]
+PASS: full factor lists agree. All local, pair, projection and resource checks passed.
